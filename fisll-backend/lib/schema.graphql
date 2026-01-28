@@ -1,0 +1,3852 @@
+type ResponseSuccess {
+    success:Boolean
+    message:String
+}
+type TenantResponse {
+    id:String!    
+    name:String!
+    email:String!
+    address:String!
+    phone:String!
+    username:String!
+    group:String!
+    deleted_at:String
+    status:String
+    created_at:String!
+    updated_at:String! 
+    Role:Roles   
+}
+type tenantData {
+    data:[TenantResponse]
+    page:Int!
+    pageSize:Int!
+    total:Int!
+    success:Boolean
+    message:String
+}
+
+input tenantRequest {
+    id:String
+    name:String
+    email:String
+    address:String
+    phone:String    
+    username:String
+    group:String
+}
+input roleRequest { 
+    id:String
+    display_name:String
+    description:String
+    status:String
+    Permissions:[PermissionRequest]
+}
+input PermissionRequest {
+    id:String
+    module_id: String
+    role_id: String
+    can_view: Boolean
+    can_create: Boolean
+    can_update: Boolean
+    can_delete: Boolean
+}
+type roleData {
+    data:[RoleResponse]
+    success:Boolean
+    message:String
+}
+type RoleResponse {
+    id:String!    
+    role_name:String!
+    description:String!
+    display_name:String!
+    deletedAt:String
+    status:String
+    createdAt:String!
+    updatedAt:String!
+    userCount:Int
+    Permissions:[PermissionResponse]    
+}
+type PermissionResponse {
+    id:String
+    module_id: String
+    role_id: String
+    can_view: Boolean
+    can_create: Boolean
+    can_update: Boolean
+    can_delete: Boolean
+}
+type modulesResponse {
+    id:String
+    slug:String
+    label:String
+    path:String
+    parent:String
+    dynamic_path:String
+    status:String    
+}
+input userRequest {
+    id:String
+    first_name:String
+    last_name:String
+    email:String
+    about:String      
+    username:String!
+    country_code:String
+    enable_mfa:Boolean
+    group:String
+    profile_url:String
+    display_name:String
+    notification:String
+    referral_by:String
+    latitude:String
+    longitude:String
+    current_sub_title: String
+}
+type userData {
+    data:UserResponse
+    success:Boolean
+    message:String
+}
+type UserResponse {
+    id:String    
+    first_name:String
+    last_name:String
+    email:String
+    about:String
+    username:String
+    display_name:String
+    profile_url:String
+    notification:Boolean
+    country_code:String
+    enable_mfa:Boolean
+    fcm_token:String
+    latitude:String
+    longitude:String
+    current_sub_title: String
+}
+
+type TenantUsers {   
+    page:Int
+    pageSize:Int
+    total:Int
+    data:[TenantUserResponse]
+}
+
+type Roles {
+    id:String    
+    role_name:String
+    description:String
+    display_name:String
+    deletedAt:String
+    status:String
+    createdAt:String
+    updatedAt:String
+}
+type TenantUserResponse {
+    id:String!    
+    first_name:String
+    last_name:String
+    email:String
+    about:String    
+    group:String
+    status:String
+    phone:String
+    username:String
+    profile_url:String
+    display_name:String
+    country_code:String
+    enable_mfa:Boolean
+    role:Roles
+    createdAt:String
+    updatedAt:String 
+    deletedAt:String 
+    fcm_token:String    
+    level:String
+    agora_user_id:String
+    total_friend:String
+}
+input tenantUserRequest {
+    id:String
+    first_name:String
+    last_name:String   
+    email:String
+    notification:Boolean
+    profile_url:String
+    enable_mfa:Boolean
+    display_name:String
+    about:String
+    group:String
+    status:String 
+    phone:String      
+}
+type ProfileSignURL {
+    signedUrl:String
+    file_path:String   
+}
+
+type Permission {  
+    can_view: Boolean
+    can_create: Boolean
+    can_update: Boolean
+    can_delete: Boolean
+}
+
+type Module {
+  id:String
+  label: String
+  slug: String
+  parent: String
+  path: String
+  dynamic_path: String
+  status: String
+  permission: Permission
+}
+
+type ProfileImages {
+  profile_200: String
+  profile_400: String
+  profile_600: String
+}
+
+type getUserDetailsResponse {
+    id:String!    
+    first_name:String
+    last_name:String
+    email:String
+    about:String
+    username:String
+    group:String
+    country_code:String
+    enable_mfa:Boolean
+    profile_url:String
+    display_name:String
+    phone:String
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    notification:Boolean
+    status:String
+    role:Roles 
+    modules: [Module]
+    profile_images: ProfileImages
+    fcm_token:String
+    xp_points:Float
+    level:String
+    total_friend:String
+    total_reels:String
+    total_challenge:String
+    subscribs_course_count:String
+    starter_progress_status:String
+    gamification_sub_title: subTitleData
+    title:String
+    current_title_progress:Float
+    title_conditions:[titleConditionData]
+}
+
+type titleConditionData {
+    message:String
+    is_completed:Boolean
+    progress:Float
+    title:String
+}
+
+type loginLogs {
+    type:String
+    created_at:String
+    clientType:String    
+}
+type profileUpdateLogs {
+    type:String
+    data:String
+    created_at:String    
+}
+type getUserLogsResponse {
+    last_login:[loginLogs]
+    profile_update:[profileUpdateLogs]
+}
+
+input likeRequest {
+    id:String!
+    video_id:String!
+    like:Boolean!
+}
+
+type getVideoLikeResponse {
+    video_id:Int
+    total_like:Int
+    liked:Boolean
+}
+
+type videoLikeSubscription {
+    video_id:Int
+    total_like:Int
+    success:Boolean
+    message:String
+}
+
+type ResponseSuccessLambda @aws_lambda {
+  message: String
+  success: Boolean
+}
+type UploadVideoSignedUrlResponse {
+    signedUrl: String
+    file_path: String
+}
+input UploadVideoSignedUrlArgType{
+    name: String
+    file_type: String
+    hash:String
+}
+type ResponseProfileImageUploadStatus {
+  success: Boolean
+  message: String
+  status:String
+}
+
+input PostRequest {
+    title: String!
+    content: String!
+}
+
+type Post {
+  pk: String!
+  title: String!
+  content: String!
+  createdAt: AWSDateTime!
+}
+
+input CreateReelReq{
+    id:String
+    name: String!
+    description: String
+    category: String
+    videoUrl: String!
+    tags: String
+    thumbnail:String
+    duration:Float
+    status: String
+    challenge_id: String
+    visibility: String
+    is_challenge: Boolean
+    location: String
+    has_audio: Boolean
+}
+input UpdateReelReq{
+    id:String!
+    name: String!
+    description: String
+    category: String
+    tags: String
+    visibility: String
+    is_challenge: Boolean
+    location: String
+    has_audio: Boolean
+}
+type ReelDataType{
+    id:String
+    name: String
+    description: String
+    category: String
+    created_by: String
+    updated_by: String
+    videoUrl: String
+    tags: String
+    status: String
+    createdAt: String
+    updatedAt: String
+    deletedAt: String
+    creator:ReelUser  
+    streamingUrl:String
+    total_likes:Int
+    total_comments:Int
+    total_views:Int
+    total_reports: Int
+    video_sign_url:String 
+    thumbnail:String
+    duration:Float
+    is_liked:Boolean
+    is_saved:Boolean
+    deep_link:String
+    share_count:Int
+    challenge_id:String
+    visibility:String
+    is_challenge:Boolean
+    location:String
+    has_audio:Boolean
+}
+type ReelUser{
+    id: String
+    first_name: String
+    last_name:String
+    email: String
+    username: String
+    display_name: String
+    user_profile:String
+    profile_url: String   
+    about:String 
+}
+type GetReelsResponse{
+    data:[ReelDataType]
+    page:Int
+    pageSize:Int
+    total:Int
+    total_active:String
+    total_likes:String
+    total_reels:String
+    message: String
+    success: Boolean
+}
+type GetSavedReelsResponse{
+    success: Boolean
+    data:[ReelDataType]
+    pageSize:Int
+    message: String
+    exclusiveStartKey:String
+}
+type GetUserReelsResponse{
+    data:[ReelDataType]
+    page:Int
+    pageSize:Int
+    total:Int
+    message: String
+    success: Boolean
+}
+type getReelsWithoutChallengeResponse{
+    data:[ReelDataType]
+    page:Int
+    pageSize:Int
+    total:Int
+    message: String
+    success: Boolean
+}
+type GetReelDetailById{
+    data:ReelDataType
+    message: String
+    success: Boolean 
+}
+input PrayRequest {    
+    user_id:String
+    event_id:String
+    latitude:String
+    longitude:String
+    time:String    
+}
+type Prayeruser {
+    id:String
+    first_name:String
+    last_name:String
+    email:String
+    profile_url:String
+        
+}
+type prayDataType {
+    id:String
+    user_id:String
+    event_id:String
+    time:String
+    latitude:String
+    longitude:String 
+    createdAt:String
+    updatedAt:String
+    user: Prayeruser   
+}
+
+type getPrayResponse {
+    data:[prayDataType]
+    message: String
+    success: Boolean
+    page:Int!
+    pageSize:Int!
+    total:Int!
+}
+
+type friendRequestDataType {
+    user_id: String
+    first_name: String
+    last_name: String
+    username: String    
+    id:String!    
+    email:String
+    about:String
+    group:String
+    country_code:String
+    enable_mfa:Boolean
+    profile_url:String
+    display_name:String
+    phone:String
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    notification:Boolean   
+    fcm_token:String 
+    friend_request_id:String
+    status: String
+}
+
+type getFriendRequestResponse {
+    data:[friendRequestDataType]
+    message: String
+    success: Boolean
+    page:Int
+    pageSize:Int
+    total:Int
+}
+input sendFriendRequestData {
+    sender_id: String!
+    receiver_id: String!
+    is_cancelled:Boolean
+}
+input FriendListRequest {
+    id: String!
+    page: Int
+    pageSize: Int
+    search: String
+}
+input GetReelsDataAdminRequest {
+  page: Int! 
+  pageSize: Int!
+  status:String
+  category:String
+  reel_type:String
+  search:String
+}
+
+input GetReelsRequest {
+  page: Int!
+  pageSize: Int!
+  category:String
+  search:String
+}
+
+input getPreviouslyWatchedReelsRequest {
+  page: Int!
+  pageSize: Int!
+}
+
+input getSavedReelsRequest {
+  pageSize: Int!
+  exclusive_start_key: String
+}
+
+input GetUserReelsRequest {
+  page: Int!
+  pageSize: Int!
+  user_id:String!
+  category:String
+  search:String
+  is_challenge:Boolean
+
+}
+
+input getReelReportRequest {
+    id: String!
+    page: Int!
+    pageSize: Int!
+}
+
+type getReelReportResponse {
+    success: Boolean
+    message: String
+    total: Int
+    page: Int,
+    pageSize: Int,
+    data: [ReelReportData]
+}
+
+type ReelReportData {
+    id: String
+    reel_id: String
+    user_id: String
+    reason: String
+    createdAt: String
+    user: UserResponse
+}
+
+type SearchFriendsData {
+    id:String!    
+    first_name:String
+    last_name:String
+    about:String    
+    profile_url:String
+    display_name:String    
+    is_friend:Boolean
+    country_code:String
+    status:String
+    phone:String
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    notification:Boolean
+    username:String        
+    fcm_token:String
+    sender_id:String
+}
+type searchFriendResponse {
+    page:Int
+    pageSize:Int
+    total:Int
+    data:[SearchFriendsData]
+}
+input CommentReq{
+  comment_id:String
+  comment:String!
+  reel_id:String!
+}
+
+input UpdateCommentReq{
+  comment:String!
+  comment_id:String!
+  reel_id:String!
+}
+
+type getUserProfileData {
+    id:String!    
+    first_name:String
+    last_name:String
+    email:String
+    about:String
+    username:String
+    group:String
+    country_code:String
+    enable_mfa:Boolean
+    profile_url:String
+    display_name:String
+    phone:String
+    is_friend:Boolean
+    is_blocked:Boolean
+    is_muted: Boolean
+    is_favourite: Boolean
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    notification:Boolean
+    status:String    
+    fcm_token:String
+    total_friend:Int
+    mutual_friend:Int
+    friend_user_id:String
+    xp_points:Float
+    subscribs_course_count:Int
+    level:String
+    total_reels:Int
+    total_challenges:Int
+}
+
+
+input GetCommentsRequest{
+    reel_id:String!
+    page: Int!
+	pageSize: Int!
+	search: String
+}
+input ExclusiveStartKeyType{
+    comment_id: String
+    reel_id: String
+}
+input GetCommentsDataReq{
+    reel_id:String!
+	pageSize: Int!
+	search: String
+    exclusive_start_key: ExclusiveStartKeyType
+}
+input GetCommentRepliesDataReq{
+    reel_id:String!
+    comment_id:String!
+	pageSize: Int!
+	search: String
+    exclusive_start_key: ExclusiveStartKeyType
+}
+
+input GetRepliesRequest{
+    commentId:String!
+    page: Int!
+	pageSize: Int!
+	search: String
+}
+type CommentUser{
+    id: String
+    first_name: String
+    last_name:String
+    email: String
+    username: String
+    display_name: String
+    user_profile:String
+    profile_url: String
+}
+type CommentsData{
+    id: String
+    reel_id: String
+    parent_id: String
+    comment: String
+    created_by: String
+    updated_by: String
+    status: String
+    createdAt: String
+    updatedAt: String
+    deletedAt: String
+    reply_count: Int
+    creator:CommentUser
+}
+type CommentResponse{
+    page:Int
+    pageSize:Int
+    total:Int
+    data:[CommentsData]
+    message:String
+    success:Boolean
+}
+
+type CommentsDataRes{
+    comment_id: String
+    updated_by: String
+    last_name: String
+    profile_url: String
+    created_by: String
+    first_name: String
+    createdAt: String
+    comment: String
+    user_id: String
+    email: String
+    reel_id: String
+    display_name: String
+    reply_count: Int
+    like_count: Int
+    is_liked:Boolean
+    about: String
+}
+
+type ExclusiveStartKeyTypeRes{
+    comment_id: String
+    reel_id: String
+}
+type CommentsDataResponse{
+    pageSize:Int
+    data:[CommentsDataRes]
+    message:String
+    success:Boolean
+    exclusive_start_key:ExclusiveStartKeyTypeRes
+}
+input ExclusiveLikesStartKeyType{
+  reel_id: String
+  like_id: String
+}
+input GetReelLikesReq{
+  pageSize:Int
+  reel_id:String!
+  search:String
+  exclusive_start_key:ExclusiveLikesStartKeyType
+}
+type ExclusiveLikesStartKeyTypeRes{
+  reel_id: String
+  like_id: String
+}
+type LikesData{
+      reel_id: String
+      like_id: String
+      user_id: String
+      username: String
+      first_name: String
+      last_name: String
+      display_name: String
+      profile_url: String
+      createdAt:String
+}
+type GetReelLikesResponse{
+    exclusive_start_key:ExclusiveLikesStartKeyTypeRes
+    pageSize:Int
+    total:Int
+    data:[LikesData]
+    message:String
+    success:Boolean
+}
+input LikeReelReq{
+    reel_id:String!
+}
+input blockUserRequest {
+    user_id:String
+    blocked_user_id:String
+}
+input getBlockUserRequest {
+    user_id:String!
+    page: Int
+	pageSize: Int
+	search: String
+}
+type getBlockUserResponseData {
+    id:String!    
+    first_name:String
+    last_name:String
+    email:String
+    about:String
+    username:String
+    group:String
+    country_code:String
+    enable_mfa:Boolean
+    profile_url:String
+    display_name:String
+    phone:String
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    notification:Boolean
+    status:String    
+    fcm_token:String
+    level:String
+}
+type getBlockUserResponse{
+    page:Int
+    pageSize:Int
+    total:Int
+    data:[getBlockUserResponseData]
+    message:String
+    success:Boolean
+}
+input chatUserReq {
+    receiver_id: String
+	room_id: String	
+}
+input getChatUserReq {
+    page:Int
+    pageSize:Int
+    search:String 
+}
+
+type getChatUsersData {
+    id:String!    
+    first_name:String
+    last_name:String
+    email:String
+    about:String
+    username:String
+    group:String
+    country_code:String
+    enable_mfa:Boolean
+    profile_url:String
+    display_name:String
+    phone:String
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    notification:Boolean
+    status:String    
+    fcm_token:String
+    room_id:String  
+    is_blocked:Boolean
+}
+type getChatUsersResponse{
+    page:Int
+    pageSize:Int
+    total:Int
+    data:[getChatUsersData]
+    message:String
+    success:Boolean
+}
+
+input createCourseRequest{
+    id:String
+    title: String!
+    description: String
+    category_id: String
+    is_active: String
+    level_id: String
+    badge_id: String
+    title_id: String
+    thumbnail: String
+    video_url: String
+    completion_message: String
+    instructor_ids: [String]
+}
+
+input saveGameShareCountRequest {
+    gameId: String!
+    userId: String!
+}
+
+type GetCoursesResponseData{
+    id:String
+    title:String
+    description:String
+    deep_link: String
+    required_order:Int
+    level:String
+    parent_id:String
+    category_id:String
+    is_active:String
+    xp_required:Int
+    level_required:Int
+    created_by:String
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    category:categoryData
+    creator:CourseUser
+    subscriber_count:Int
+    module_count:Int
+    thumbnail:String
+    video_url:String
+    internal_process_status:String
+    course_progress:Int
+    earned_xp:Int
+    is_subscribed:Boolean
+    is_disabled:Boolean
+    level_id: String
+    badge_id: String
+    title_id: String
+    gamification_level: levelData
+    gamification_badge: badgeData
+    gamification_title: titleData
+    user_eligibility: userEligibilityData
+    completion_message: String
+    status:String
+    instructor_ids: [String]
+    instructors: [InstructorUser]
+    is_completed: Boolean
+}
+ 
+type InstructorUser {
+    id: String
+    instructor_id: String
+    first_name: String
+    last_name: String
+    email: String
+    username: String
+    display_name: String
+    profile_url: String
+    about: String
+}
+
+type userEligibilityData {
+    level: UserEligibilityLevel
+    badge: UserEligibilityBadge
+    title: UserEligibilityTitle
+}
+
+type UserEligibilityLevel {
+    id: String
+    name: String
+    is_completed: Boolean
+    text: String
+}
+
+type UserEligibilityBadge {
+    id: String
+    title: String
+    image: String
+    is_completed: Boolean
+    text: String
+}
+
+type UserEligibilityTitle {
+    id: String
+    name: String
+    is_completed: Boolean
+    text: String
+}
+
+type getCourseByIdResponse {
+    data:GetCoursesResponseData
+    message:String
+    success:Boolean
+}
+
+type categoryData{
+    id:String
+    title:String
+    description:String
+}
+type categoryDataResponse{
+    data:[categoryData]
+    message:String
+    success:Boolean
+}
+
+type categoryAdminListResponse{
+    data:[categoryAdminData]
+    message:String
+    success:Boolean
+    page:Int
+    pageSize:Int
+    total:Int
+}
+type categoryAdminData{
+    id:String
+    title:String
+    description:String
+    status:String
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+}
+
+type GetCoursesResponse{
+    data:[GetCoursesResponseData]
+    page:Int
+    pageSize:Int
+    message:String
+    success:Boolean
+}
+type CourseStats{
+    active_count:Int
+    draft_count:Int
+    total_subscribers:Int
+}
+type GetCoursesAdminResponse{
+    data:[GetCoursesResponseData]
+    course_stats:CourseStats
+    page:Int
+    pageSize:Int
+    total:Int
+    message:String
+    success:Boolean
+}
+type CourseUser{
+    id: String
+    first_name: String
+    last_name:String
+    email: String
+    username: String
+    display_name: String
+    profile_url: String
+    fcm_token:String
+    about:String
+    notification:Boolean
+}
+input DeleteCommentReq{
+    reel_id:String!
+    reply_id:String
+    comment_id:String!
+}
+input uploadChatImageReqest {
+    chat_id:String
+    file_type:String
+    file_extension:String
+}
+
+type uploadChatImageResponse {
+    signedUrl:String
+    file_path:String
+}
+input uploadCourseImageReqest {    
+    file_extension:String
+    hash:String
+}
+type uploadCourseImageResponse {
+    signedUrl:String
+    file_path:String
+}
+type ReelStatsRes {
+  total_likes:Int
+  total_comments:Int
+  total_views:Int
+}
+type ReelTotalLikesAndCommentsRes {
+    data:ReelStatsRes
+    message:String
+    success:Boolean
+}
+input CommentLikeReq{
+    comment_id:String
+    reel_id:String
+}
+type CreateCommentsDataRes{
+  comment_id:String
+  createdAt:String
+  display_name:String
+  last_name:String
+  profile_url:String
+  updatedAt:String
+  first_name:String
+  comment:String
+  parent_id:String
+  reel_id:String
+}
+
+type CreateCommentResponse {
+    data:CreateCommentsDataRes
+    message:String
+    success:Boolean
+}
+input CreateCourseModuleRequest{
+    course_id:String!
+    title:String!
+    description:String
+    xp:Int
+    order:Int
+    status:String
+    min_required_sections:Int
+    learning_objective: [String]
+    key_takeaways: [String]
+}
+input UpdateCourseModuleRequest{
+    id:String!
+    course_id:String
+    title:String!
+    description:String
+    xp:Int
+    order:Int
+    status:String
+    min_required_sections:Int
+    learning_objective: [String]
+    key_takeaways: [String]
+}
+input GetCourseModuleRequest{
+    page:Int
+    pageSize:Int
+    search:String
+    course_id:String!
+}
+type CourseModuleResponse{
+    id:String
+    course_id:String
+    title:String
+    description:String
+    xp:Int
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    status:String
+    order:Int
+    min_required_sections:Int
+    learning_objective: [String]
+    key_takeaways: [String]
+    sections:[ModuleSectionsRes]
+}
+type GetCourseModuleResponse{
+    data:[CourseModuleResponse]
+    page:Int
+    pageSize:Int
+    message:String
+    success:Boolean
+    total:Int
+}
+type CourseModuleUser{
+    id: String
+    first_name: String
+    last_name:String
+    email: String
+    username: String
+    display_name: String
+    profile_url: String
+}
+type CourseModuleDetails{
+    id:String
+    title:String
+    description:String
+    xp:Int
+    order:Int
+    status:String
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    learning_objective: [String]
+    key_takeaways: [String]
+    creator:CourseModuleUser
+    course:ModuleCourseDetails
+}
+type ModuleCourseDetails{
+    id:String
+    title:String
+}
+type GetCourseModuleByIdResponse{
+    data:CourseModuleDetails
+    message:String
+    success:Boolean
+}
+input CreateModuleSectionRequest{
+    module_id: String!
+    title: String!
+    description: String
+    type: String!
+    source: String!
+    duration: Float
+    order: Int
+    status: String
+    task_type:String
+    task_interval:Int
+    task_count:Int
+    referral_count:Int
+    questions:[CreateQuestionnaireRequest]
+    auto_approve_task: Boolean
+}
+input UpdateModuleSectionRequest{
+    id: String!
+    module_id: String
+    title: String
+    description: String
+    type: String
+    source: String
+    duration: Float
+    order: Int
+    status: String
+    task_type:String
+    task_interval:Int
+    task_count:Int
+    referral_count:Int
+    questions:[CreateQuestionnaireRequest]
+    auto_approve_task: Boolean
+}
+input GetModuleSectionRequest{
+    page: Int
+    pageSize: Int
+    search: String
+    module_id: String!
+}
+type ModuleSectionsRes{
+    id:String
+    module_id:String
+    title:String
+    description:String
+    type:String
+    source:String
+    duration:Float
+    order:Int
+    section_progress:Int
+    is_completed:Boolean
+    current_progress:Boolean
+    task_type:String
+    task_interval:Int
+    task_count:Int
+    referral_count:Int
+    referred_count:Int
+    auto_approve_task:Boolean
+    createdAt:String
+    updatedAt:String
+    status:String
+    section_tasks:[getSectionTasksResponseData]
+    questions:[questionsData]
+}
+type questionsData {
+    id:String
+    section_id:String
+    question_text:String
+    question_description:String
+    question_type:String
+    correct_answer:String
+    question_options:String
+    is_required:Boolean
+    status:String
+    order_number:Int   
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    answers:answersData
+}
+type answersData {
+    id:String
+    question_id:String
+    answer:String
+    selected_options:String
+    user_id:String
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+}
+type GetModuleSectionResponse{
+    data:[ModuleSectionsRes]
+    page:Int
+    pageSize:Int
+    message:String
+    success:Boolean
+}
+type ModuleSectionUser{
+    id: String
+    first_name: String
+    last_name:String
+    email: String
+    username: String
+    display_name: String
+    profile_url: String
+}
+type ModuleSectionsByIdRes{
+    id:String
+    module_id:String
+    title:String
+    description:String
+    type:String
+    source:String
+    duration:Float
+    order:Int
+    createdAt:String
+    updatedAt:String
+    creator:ModuleSectionUser
+}
+type GetModuleSectionByIdResponse{
+    data:ModuleSectionsByIdRes
+    message:String
+    success:Boolean
+}
+input GetCourseRequest{
+    page:Int
+    pageSize:Int
+    search:String
+    category:[String]
+    id:String
+    is_starter:Boolean
+    is_completed:Boolean
+    xp_start:Int
+    xp_end:Int
+}
+input GetCourseAdminRequest{
+    page:Int
+    pageSize:Int
+    search:String
+    category:String
+    status:String
+}
+type CourseModulesWithSectionsRes{
+    id:String
+    title:String
+    description:String
+    xp:Int
+    order:Int
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    module_progress:Int    
+    learning_objective:[String]
+    key_takeaways:[String]
+    sections:[ModuleSectionsRes]
+}
+type GetCourseModulesWithSectionsResponse{
+    data:[CourseModulesWithSectionsRes]
+    message:String
+    success:Boolean
+}
+
+input CreateForumRequest{
+    title: String!
+    postDescription: String!
+    userId: String!
+    courseId: String
+    groupId: String
+    source:String
+    category: String
+}
+
+input UpdateForumRequest{
+    title: String
+    postDescription: String
+    userId: String
+    courseId: String
+    groupId: String
+    source:String
+    category: String
+    forumId: String!
+}
+
+input CreateForumReplyRequest{
+    forumId: String!
+    comment: String
+    userId: String!
+    source:String
+}
+
+input CreateForumReplyLikeRequest{
+    replyId: String!
+    userId: String!
+}
+
+input CreateForumLikeRequest {
+    forumId: String!
+    userId: String!
+}
+
+input CreateForumFavouriteRequest {
+    forumId: String!
+    userId: String!
+}
+
+input GetForumsRequest{
+    courseId: String
+    groupId: String
+}
+
+input GetForumDetailByIdRequest{
+    forumId: String
+}
+
+type GetForumsResponse{
+    data:[GetForumsResponseData]
+    message:String
+    success:Boolean
+}
+
+type GetForumsResponseData {
+  id: String
+  title: String
+  category: String
+  post_description: String
+  course_id: String
+  source:String
+  createdAt:String
+  user: ForumUser
+  liked: Boolean
+  like_count: Int
+  reply_count: Int
+  is_favourite: Boolean
+}
+
+type ForumUser {
+  id: String
+  display_name: String
+  profile_url: String
+  first_name: String
+  last_name: String
+  about: String
+}
+
+type GetForumDetailByIdResponse{
+    data:GetForumDetailByIdResponseData
+    message:String
+    success:Boolean
+}
+
+type replies{
+    id:String
+    comment:String
+    user_id:String
+    source:String
+    createdAt:String
+    user:ForumUser
+    is_liked: Boolean
+    like_count: Int
+}
+
+type GetForumDetailByIdResponseData{
+    id:String
+    title:String
+    category: String
+    post_description:String
+    course_id:String
+    source:String
+    createdAt:String
+    reply_count:Int
+    like_count:Int
+    liked:Boolean
+    replies:[replies]
+    user:ForumUser
+    course:ForumCourse
+    group:ForumGroup
+}
+type ForumCourse{
+  id:String
+  title:String
+}
+type ForumGroup{
+  id:String
+  name:String
+}
+
+type user{
+    id: String
+    first_name: String
+    last_name: String
+    display_name: String
+    profile_url: String
+}
+input CreateQuestionnaireRequest{
+    id: String
+    section_id: String
+    question_text: String
+    question_description: String
+    question_type: String
+    question_options: String
+    is_required: Boolean
+    correct_answer: String
+    status: String
+    order_number: Int
+}
+input GetQuestionnaireRequest{
+    section_id:String!
+}
+type GetQuestionnaireResponse{
+    data:[GetQuestionnaireResponseData]
+    message:String
+    success:Boolean
+}
+type getQuestionnaireAnswerResponseData{
+    id:String
+    question_id:String
+    answer:String
+    user_id:String
+    createdAt:String
+    updatedAt:String
+}
+type GetQuestionnaireResponseData{
+    id:String
+    section_id:String
+    question_text:String
+    question_description:String
+    question_type:String
+    question_options:String
+    is_required:Boolean
+    correct_answer:String
+    status:String
+    answers:getQuestionnaireAnswerResponseData
+    order_number:Int
+    createdAt:String
+    updatedAt:String
+}   
+input SaveQuestionnaireAnswerReq{
+    question_id:String!
+    answer:String!    
+    user_id:String!
+}
+type SaveQuestionnaireAnswerResponse{
+    data:SaveQuestionnaireAnswerResponseData
+    message:String
+    success:Boolean
+}
+type SaveQuestionnaireAnswerResponseData{
+    id:String
+    question_id:String
+    answer:String
+    user_id:String
+    createdAt:String
+    updatedAt:String
+}
+
+type getSuggestionUsersResponse{
+    data:[getSuggestionUsersResponseData]
+    message:String
+    success:Boolean
+}
+
+type getSuggestionUsersResponseData {
+  id: String
+  first_name: String
+  last_name: String
+  email: String
+  about: String
+  username: String
+  group: String
+  phone: String
+  tenant_id: String
+  display_name: String
+  country_code: String
+  profile_url: String
+  notification: Boolean
+  enable_mfa: Boolean
+  status: String
+  createdAt: String
+  updatedAt: String
+  deletedAt: String
+  image_proccess: String
+  fcm_token: String
+  xp_points: Float
+}
+input CreateChallengeRequest{
+    title: String
+    description: String
+    xp: Int
+    course_id: String 
+    status: String
+    instructions: String
+    tags: String
+    category:String
+    auto_approve: Boolean
+    video_url: String
+}
+input UpdateChallengeRequest{
+    id: String
+    title: String
+    description: String
+    xp: Int
+    course_id: String 
+    status: String
+    instructions: String
+    tags: String
+    category:String
+    auto_approve: Boolean
+    video_url: String
+}
+type CreateChallengeResponse{
+    data:CreateChallengeResponseData
+    message:String
+    success:Boolean
+}
+type CreateChallengeResponseData{
+    id:String
+    title:String
+    description:String
+    instructions:String
+    tags:String
+    xp:Int
+    course_id:String
+    status:String
+    createdAt:String
+    updatedAt:String
+}
+input GetChallengeAdminRequest {
+    page: Int
+    pageSize: Int
+    search: String    
+    status: String
+}
+type GetChallengeAdminResponse{
+    data:[GetChallengeAdminResponseData]
+    message:String
+    success:Boolean
+    page:Int
+    pageSize:Int
+    total:Int
+}
+type Course{
+    id:String
+    title:String
+    description:String    
+    thumbnail:String
+    category:categoryData
+    module_count:Int
+    creator:ChallengeUser
+}
+type ChallengeUser{
+  display_name:String
+  first_name:String
+  id:String
+  last_name:String
+}
+type GetChallengeAdminResponseData{
+    id:String
+    title:String
+    description:String
+    xp:Int
+    course_id:String
+    status:String
+    tags:String
+    course:Course
+    creator:ChallengeUser
+    createdAt:String
+    updatedAt:String
+    total_tag_reels:Int
+    auto_approve:Boolean
+    video_url:String
+    thumbnail:String
+    internal_status:String
+}
+input GetChallengeReelsRequest{
+    challenge_id:String!
+    page: Int
+    pageSize: Int
+    search: String    
+    status: String
+    reel_type: String
+}
+type GetChallengeReelsResponse{
+    data:[ReelDataType]
+    message:String
+    success:Boolean
+    page:Int
+    pageSize:Int
+    total:Int
+}
+input UploadChallengeReelSignedUrlArgType{
+    file_type: String!    
+}
+
+input saveReelShareCountRequest{
+    reelId: String!
+    userId: String!
+}
+
+input saveReelRequest {
+    reelId: String!
+    userId: String!
+}
+
+type uploadChallengeReelSignedUrlResponse{
+    signedUrl: String
+    file_path: String
+}
+type ChallengeStats{
+    message:String
+    success:Boolean
+    total:String
+    total_active:String
+    total_draft:String
+}
+input sectionProgressRequest {
+    user_id:String
+    section_id:String!
+    progress:Int!
+}
+type SectionProgressResponse{
+    message:String
+    success:Boolean
+    data:SectionProgressResponseData
+}
+type SectionProgressResponseData{    
+    earned_xp:Int
+    createdAt:String
+    updatedAt:String
+}
+input UpdateRequiredCoursesAdminRequest {
+    id:String!
+    required_order:Int
+    level:String
+    parent_id:String
+}
+type getRequiredCoursesAdminResponse{
+    data:[GetCoursesResponseData]
+    message:String
+    success:Boolean
+}
+
+input submitCourseTaskRequest {
+    course_id:String!
+    module_id:String!
+    section_id:String!
+    content_file_type:String!
+    source:String!
+    tags:String
+}
+input submitReferralEvidenceRequest {
+    course_id:String!
+    module_id:String!
+    section_id:String!
+    type:String!
+    content_file_type:String!
+    source:String!
+    tags:String
+}
+type CourseSubscribers{
+    id:String
+    user_id:String
+    course_id:String
+    status:String
+    first_name:String
+    last_name:String
+    email:String
+    username:String
+    display_name:String
+    profile_url:String
+}
+type getInCompleteCourseUsersResponse{
+    data:[CourseSubscribers]
+    message:String
+    success:Boolean
+}
+type CourseTaskResponse{
+    id:String
+    course_id:String
+    module_id:String
+    section_id:String
+    user_id:String
+    status:String
+    content_file_type:String
+    source:String
+    thumbnail:String
+    tags:String
+    comment:String
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    auto_approved:Boolean
+}
+type UserWithSectionTask{
+    id:String
+    status:String
+    first_name:String
+    last_name:String
+    email:String
+    username:String
+    display_name:String
+    profile_url:String
+    course_tasks:[CourseTaskResponse]
+}
+type getUserWithSectionTaskResponse{
+    data:[UserWithSectionTask]
+    message:String
+    success:Boolean
+    page:Int
+    pageSize:Int
+    total:Int
+}
+type generateRefferalCodeResponse{
+    message:String
+    success:Boolean
+    referral_code:String
+    link:String
+}
+input getSectionTasksRequest {
+    section_id:String!
+}
+type getSectionTasksResponse{
+    data:[getSectionTasksResponseData]
+    message:String
+    success:Boolean
+}
+input SectionTasksDataRequest {
+    page: Int
+	pageSize: Int
+	search: String
+    section_id: String!
+    status: String
+}
+type getSectionTasksResponseData{
+    id:String
+    course_id:String
+    module_id:String
+    section_id:String
+    type:String
+    content_file_type:String
+    source:String
+    tags:String
+    thumbnail:String
+    status:String
+    createdAt:String
+    updatedAt:String
+    auto_approved:Boolean
+}
+type getSectionWithModuleAndCourseResponse {
+    data:getSectionWithModuleAndCourseResponseData
+    message:String
+    success:Boolean
+    approved_tasks_count:Int
+    rejected_tasks_count:Int
+    in_review_tasks_count:Int
+}
+type getSectionWithModuleAndCourseResponseData {
+    id:String
+    title:String
+    description:String
+    type:String
+    source:String
+    duration:Float
+    order:Int
+    status:String
+    createdBy:String
+    updatedBy:String
+    module_id:String
+    module_name:String
+    course_name:String
+    task_type:String
+    task_interval: Int
+    task_count: Int
+    referral_count: Int
+    auto_approve_task:Boolean
+}
+input ApproveCourseTaskReq{
+    task_id: String
+    user_id: String!
+    section_id: String!
+    status:String!
+    comment:String
+}
+input UploadCourseVideoReq{
+    file_extension:String
+    hash:String
+}
+type uploadCourseVideoResponse{
+    signedUrl:String
+    file_path:String
+}
+input reelsWatchRequest {
+    user_id: String!
+    reel_id: String!
+    watch_time: Int!    
+}
+input AllCourseSubmittedTasksRequest{
+    page:Int
+    pageSize:Int
+    search:String
+    status:String
+}
+type getAllCourseSubmittedTasksResponse{
+    data:[CourseTasksUsersResponse]
+    page:Int
+    pageSize:Int
+    total:Int
+}
+type TaskCourse{
+    id:String
+    title:String
+    description:String
+}
+type TaskCourseModule{
+    id:String
+    title:String
+    description:String
+}
+type TaskSection{
+    id:String
+    title:String
+    description:String
+    type:String
+    source:String
+    duration:Float
+    order:Int
+    status:String
+    createdBy:String
+    updatedBy:String
+    module_id:String
+    module_name:String
+    course_name:String
+    task_type:String
+    task_interval: Int
+    task_count: Int
+    referral_count: Int
+
+}
+type TaskInformation{
+    id:String
+    course_id:String
+    module_id:String
+    section_id:String
+    user_id:String
+    status:String
+    content_file_type:String
+    source:String
+    thumbnail:String
+    tags:String
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    comment:String
+    course:TaskCourse
+    module:TaskCourseModule
+    section:TaskSection
+    auto_approved:Boolean
+}
+type CourseTasksUsersResponse{
+    id:String
+    first_name:String
+    last_name:String
+    email:String
+    about:String
+    username:String
+    group:String
+    phone:String
+    tenant_id:String
+    display_name:String
+    country_code:String
+    profile_url:String
+    notification:String
+    enable_mfa:String
+    status:String
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    image_proccess:String
+    fcm_token:String
+    xp_points:String
+    referral_code:String
+    referral_by:String
+    level:String
+    course_tasks:[TaskInformation]
+}
+  
+input UploadDocSignArgType{
+    file_type: String!
+    content_type:String!
+    hash:String!
+}
+input UploadQuestionArgType {
+    file_type: String
+    content_type:String
+    question_id:String
+    hash:String
+}
+
+type UploadDocSignResponse{
+    signedUrl: String
+    file_path: String
+    message:String
+}
+type checkStarterProgramResponse{
+    success:Boolean
+    message:String
+    progress_status:String
+}
+
+input submitSessionEventRequest {
+  eventType: String!
+  name: String!
+  duration: Int!
+  timestamp: String!
+  extra: String
+}
+
+input submitSessionRequest {
+  sessionId: Int!
+  userId: String!
+  startTime: String!
+  endTime: String!
+  totalDuration: Int!
+  events: [submitSessionEventRequest]
+}
+
+
+type Subscription {
+    onAddPost: Post
+        @aws_subscribe(mutations: ["addPost"])
+
+    onVideoLike(video_id: Int!): videoLikeSubscription
+        @aws_subscribe(mutations: ["videoLike"])
+
+}
+
+input TaskSectionsRequest{
+    page: Int
+    pageSize: Int
+    search: String
+    status: String
+    auto_approve_task:String
+}
+type GetTaskSectionsResponse{
+    data:[getTaskSectionsResponseData]
+    page:Int
+    pageSize:Int
+    total:Int
+    message:String
+    success:Boolean
+}
+type TaskSectionCourseModule{
+    id:String 
+    title:String 
+    description:String 
+    course: TaskSectionCourse
+}
+type TaskSectionCourse{
+    id:String 
+    title:String 
+    description:String 
+    thumbnail:String
+}
+type getTaskSectionsResponseData{
+    id:String 
+    module_id:String 
+    title:String 
+    description:String 
+    type:String 
+    source:String 
+    duration:String 
+    order:Int
+    status:String 
+    created_by:String 
+    createdAt:String 
+    updatedAt:String 
+    deletedAt:String 
+    internal_process_status:String 
+    task_type:String 
+    task_interval:String 
+    task_count:Int
+    auto_approve_task:Boolean
+    referral_count:Int
+    approved_tasks_count:String
+    rejected_tasks_count:String
+    in_review_tasks_count:String
+    course_module: TaskSectionCourseModule
+}
+input uploadForumImageSignURLRequest{
+    user_id:String!
+    file_type:String!
+    content_type:String!
+    hash:String
+}
+
+
+input LastEvaluatedKeysReq{
+    pk: String
+    sk: Float
+}
+type LastEvaluatedKeys{
+    pk: String
+    sk: Float
+}
+input NotificationRequest {
+  limit:Int
+  LastEvaluatedKey: LastEvaluatedKeysReq
+}
+type getUserNotificationsResponse {
+    data: [Notification]
+    LastEvaluatedKey: LastEvaluatedKeys
+}
+type Notification {
+    pk: String
+    sk: Float
+    type: String
+    title: String
+    message: String
+    course_id: String
+    module_id: String
+    section_id: String  
+    readed_at: String  
+    created_at: String  
+    status:String    
+    sender_id: String
+}
+input UpdateReelChallengeReq{
+    id:String!
+    challenge_id:String!
+    challenge_tag:String
+}
+type getUserMatrixByUserIdResponse{
+    data:[getUserMatrixByUserIdResponseData]
+    message:String
+    success:Boolean
+}
+type getUserMatrixByUserIdResponseData{
+    event_type:String
+    count:Int
+}
+type GetChallengeByIdResponse{
+    data:GetChallengeByIdResData
+    message:String
+    success:Boolean
+}
+
+type GetChallengeByIdResData{
+    id:String
+    title:String
+    description:String
+    xp:Int
+    course_id:String
+    status:String
+    tags:String
+    createdAt:String
+    updatedAt:String
+    instructions:String
+    course:Course
+    creator:ChallengeUser
+    auto_approve:Boolean
+    video_url:String
+    thumbnail:String
+    internal_status:String
+}
+type watchUser {
+    first_name:String
+    last_name:String
+    display_name:String
+    id:String
+    profile_url:String   
+    email:String 
+}
+type getUserReelViewResponseData{    
+    user_id:String    
+    watch_time:Int
+    createdAt:String  
+    user:watchUser      
+}
+ type getUserReelViewResponse {
+    success:Boolean
+    message:String
+    data:[getUserReelViewResponseData]
+ }   
+type getAllSessionResponseData{
+    series:[String]
+    xValues:[Int]    
+}
+type getAllSessionResponse{
+    success:Boolean
+    message:String
+    data:getAllSessionResponseData
+}
+
+type getuserReferralsResponse{
+    success:Boolean
+    message:String
+    data:[getuserReferralsResponseData]
+    page:Int
+    pageSize:Int 
+    total:Int   
+}
+type getuserReferralsResponseData{    
+    first_name:String
+    last_name:String
+    display_name:String
+    profile_url:String    
+    createdAt:String
+}
+type getUserXpPointsHistoryResponse{
+    success:Boolean
+    message:String
+    data:[getUserXpPointsHistoryResponseData]
+    page:Int
+    pageSize:Int 
+    total:Int   
+}
+type getUserXpPointsHistoryResponseData{    
+    module_title:String
+    earned_xp:Int
+    createdAt:String
+}
+type getHashtagsResponse {
+    id:String
+    tag_name:String
+}
+input GetCourseUserRequest {
+    is_starter:Boolean
+    user_id:String
+}
+type getUserCoursesAdminResponse{
+    data:[getUserCoursesAdminResponseData]
+    message:String
+    success:Boolean
+}
+type getUserCoursesAdminResponseData{
+    id:String
+    title:String
+    description:String
+    course_progress:String
+    earned_xp:Int
+    thumbnail:String
+    video_url:String 
+    createdAt:String
+    updatedAt:String       
+}
+type ChallengeReelStats{
+    message:String
+    success:Boolean
+    total_reels:Int
+    admin_reels:Int
+    none_admin_reels:Int
+}
+type getChallengeByUserIdResponse{
+    success:Boolean
+    message:String
+    data:[getChallengeByUserIdResponseData]
+    page:Int
+    pageSize:Int 
+    total:Int   
+}
+type getChallengeByUserIdResponseData{
+    id:String
+    name:String
+    description:String        
+    status:String
+    category:String
+    duration:Int
+    visibility:String
+    tags:String    
+    createdAt:String
+    updatedAt:String
+}
+input changeChallengeReelStatusRequest{
+    reelId:String!
+    userId:String!
+    challenge_id:String!
+    status:String!
+}
+type getUserActivityResponseData {
+    course_id: String
+    module_id: String    
+    user_id: String
+    title: String
+    description: String
+    xp_required: Int
+    xp_earned: Int
+}
+type getUserActivityResponse {
+    type: String
+    data: getUserActivityResponseData
+    created_at: String
+}
+
+input createReelReportRequest {
+    reel_id:String!
+    user_id:String!
+    reason:Int!
+}
+type UsersCountsResponse {
+    active_users_count:Int
+    new_signup_users_count:Int
+    daily_active_users_count:Int
+    starter_user_count:Int
+    member_user_count:Int
+}
+type DailyActiveUsersResponse {
+    name:String
+    data:[DailyActiveUsersData]
+}
+type DailyActiveUsersData {
+    x:String
+    y:Int
+}
+type ReelsViewsResponse {
+    name:String
+    data:[ReelsViewsData]
+}
+type ReelsViewsData {
+    x:String
+    y:Int
+}
+type ReelsLikeResponse {
+    name:String
+    data:[ReelsLikeData]
+}
+type ReelsLikeData {
+    x:String
+    y:Int
+}   
+type NewReelsResponse {
+    name:String
+    data:[NewReelsData]
+}
+type NewReelsData {
+    x:String
+    y:Int
+}   
+input getReelsByTagReq {
+    page: Int
+    pageSize: Int
+    search: String
+}
+input GetCourseSubscribers{
+    page:Int
+    pageSize:Int
+    search:String
+    course_id:String
+}
+type getCourseSubscribersResponse{
+    data:[getCourseSubscribersResponseData]
+    message:String
+    success:Boolean
+    page:Int
+    pageSize:Int
+    total:Int
+}
+input lastEvaluatedKeyLike{
+    comment_id:String
+    reel_id:String
+    user_id:String
+}
+type getUserLikeHistoryResponse {
+    data:[getUserLikeHistoryResponseData]
+    message:String
+    success:Boolean   
+}
+type getUserLikeHistoryResponseData{
+    reel_id:String
+    createdAt:String
+    likedAt:String
+    name:String
+    description:String
+    total_likes:Int
+    total_comments:Int
+    total_views:Int
+}
+type getCourseSubscribersResponseData{
+    id:String
+    course_id:String
+    user_id:String
+    status:String
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    first_name:String
+    last_name:String
+    email:String
+    username:String
+    display_name:String
+    profile_url:String
+    phone:String
+    completion_ratio:String
+}
+
+type getTopCourseSubscribersResponse {
+    course_id:String
+    subscribe_count:Int
+    title:String
+}
+type getTopHashtagResponse {
+    tag_id:String
+    tag_count:Int
+    tag_name:String
+}
+type lastEvaluatedKeyLikedata {
+    comment_id:String
+    reel_id:String
+    user_id:String
+}
+
+type getUserCommentHistoryResponse {
+    data:[getUserCommentHistoryData]
+    exclusive_start_key:lastEvaluatedKeyLikedata
+}
+type getUserCommentHistoryData{
+    reel_id:String
+    comment_id:String
+    comment:String
+    createdAt:String 
+    commentAt:String
+    id:String
+    name:String
+    description:String
+    total_likes:Int
+    total_views:Int
+    total_comments:Int 
+}
+
+
+type getUserEventResponse {
+    app: Float
+    event_id: Float
+    session_id: Float
+    amplitude_event_type: String
+    device_brand: String
+    device_manufacturer: String
+    device_model: String
+    location_lat: String
+    location_lng: String
+    amplitude_id: Float
+    paying: String
+    user_creation_time: String
+    sample_rate: String
+    is_attribution_event: String
+    partner_id: String
+    source_id: String
+    device_id: String
+    user_id: String
+    client_event_time: String
+    event_type: String
+    version_name: String
+    platform: String
+    os_name:String
+    os_version:String
+    data_type:String
+    device_family:String
+    device_type:String
+    device_carrier:String
+    ip_address:String
+    country:String
+    language:String
+    library:String
+    city:String
+    region:String
+    event_time:String
+    client_upload_time:String
+    server_upload_time:String
+    server_received_time:String
+    start_version:String
+    uuid:String
+    raw_event_type:String
+    os:String
+}
+input UploadChallengeIntroVideoReq{
+    name:String
+    file_extension:String
+    hash:String!
+}
+type UploadChallengeIntroVideoResponse{
+    signedUrl:String
+    file_path:String
+}
+type getUserViewReelsListResponse{
+    data:[getUserViewReelsListData]
+    page:Int!
+    pageSize:Int!
+    total:Int!
+    success:Boolean
+    message:String
+}
+type getUserViewReelsListData{
+    id:String
+    reel_id:String
+    user_id:String
+    watch_time:String
+    createdAt:String
+    reel:getUserViewReelsListDataReel
+}
+type getUserViewReelsListDataReel{
+    id:String
+    name:String
+    description:String
+    total_likes:Int
+    total_views:Int
+    total_comments:Int
+}
+
+input addSystemSettingsLevelCondition{
+    id:String
+    module:String
+    metric:String
+    operator:String
+    value:String
+}
+
+input addSystemSettingsLevelRequest{
+    title:String
+    name:String
+    description:String
+    logic_type:String
+    is_active:Boolean
+    color:String
+    type:String
+    image:String
+    prev_display_order:Int
+    next_display_order:Int
+    conditions:[addSystemSettingsLevelCondition]
+    xp_points:Int
+    frequency:String
+    order:Float
+}
+
+input updateSystemSettingsLevelRequest{
+    id:String
+    title:String
+    name:String
+    description:String
+    logic_type:String
+    is_active:Boolean
+    color:String
+    type:String
+    image:String
+    prev_display_order:Int
+    next_display_order:Int
+    conditions:[addSystemSettingsLevelCondition]
+    xp_points:Int
+    frequency:String
+    order:Float
+}
+
+input getSystemSettingsLevelsRequest{
+    page:Int
+    pageSize:Int
+    search:String
+    type:String
+}
+
+type getSystemSettingsLevelsResponse{
+    data:[getSystemSettingsLevelsData]
+    page:Int
+    pageSize:Int
+    total:Int
+    success:Boolean
+    message:String
+}
+
+type getSystemSettingsLevelsData{
+    id:String
+    name:String
+    title:String
+    description:String
+    logic_type:String
+    is_active:Boolean
+    color:String
+    createdBy:String
+    type:String
+    image:String
+    display_order:Int
+    xp_points:Int
+    frequency:String
+    order:Float
+    conditions:[getSystemSettingsLevelCondition]
+}
+
+type courseData{
+    id:String
+    title:String
+    thumbnail:String
+}
+
+type challengeData{
+    id:String
+    title:String
+}
+
+type badgeData{
+    id:String
+    title:String
+    image:String
+}
+
+type subTitleData{
+    id:String
+    title:String
+}
+
+type levelData{
+    id:String
+    name:String
+}
+
+type getSystemSettingsLevelCondition{
+    id:String
+    type:String
+    type_id:String
+    module:String
+    metric:String
+    operator:String
+    value:String
+    createdAt:String
+    course:courseData
+    challenge:challengeData
+    badge:badgeData
+    sub_title:subTitleData
+    level:levelData
+}
+
+input notificationRuleRequest {
+    pk:String
+    sk:String
+    name:String!
+    type:String!
+    title:String!
+    message:String!
+    active:Boolean
+    frequency:String!
+    conditions:notificationRuleCondition
+}
+input notificationRuleCondition {
+    operator:String
+    value:String
+}
+
+input getAgoraGroupAndChatRequest {
+   list: [list]!
+}
+
+input list {
+    id: String;
+    type: String;
+}
+
+type getNotificationRulesResponse {
+    pk:String
+    sk:String
+    name:String!
+    type:String!
+    title:String!
+    message:String!
+    active:Boolean
+    frequency:String!
+    conditions:getNotificationRuleCondition
+}
+type getNotificationRuleCondition {
+    operator:String
+    value:String
+}
+type getNotificationRulesData{
+    data:[getNotificationRulesResponse]
+    page:Int
+    pageSize:Int
+    total:Int    
+}
+
+type uploadSystemSettingsImagesResponse {
+    signedUrl:String
+    file_path:String
+}
+type getCurrentUserLevelDetailsResponse{
+    success:Boolean
+    message:String
+    data:getCurrentUserLevelDetailsData
+}
+type getCurrentUserLevelDetailsData{
+    current_level:String
+    progress:Float
+    logic_type:String
+    conditions:[conditionData]
+}
+type conditionData {
+    message:String
+    is_completed:Boolean
+}
+type CurrentUserBadgesResponse{
+    success:Boolean
+    message:String
+    data:[CurrentUserBadgesData]
+    page:Int
+    pageSize:Int
+    total:Int    
+}
+type CurrentUserBadgesData{
+    id:String
+    title:String
+    image:String
+    conditionData:[conditionDataRes]
+    description:String
+    color:String
+    logic_type:String
+    is_achieved:Boolean
+}
+type getUserAchievementsFromAdminResponse {
+    success: Boolean
+    message: String
+    data: [getUserAchievementsFromAdminData]
+}
+type getUserAchievementsFromAdminData {
+    id: String
+    title: String
+    image: String
+}
+type CurrentUserXpsResponse{
+    success:Boolean
+    message:String
+    data:[CurrentUserXpsData]
+    page:Int
+    pageSize:Int
+    total:Int
+}
+type CurrentUserXpsData {
+    id:String
+    name: String
+    conditionData:[conditionDataRes]
+    description:String
+    color:String
+    logic_type:String
+    is_achieved:Boolean
+    xp_points: Int
+}
+type titleData {
+    id:String
+    name:String
+}
+type conditionDataRes{
+    message:String
+    is_completed:Boolean
+    progress:Float
+}
+input createCategoryRequest {    
+    title:String!
+    description:String
+    status:String        
+}
+type categoryResponseData {
+    id:String
+    title:String
+    description:String
+}
+    
+type CategoryResponseSuccess {
+    success:Boolean
+    message:String
+    data: categoryResponseData
+}
+input updateCategoryRequest {    
+    id:String!
+    title:String!
+    description:String
+    status:String        
+}
+
+type getCategoryListResponse {
+    id:String
+    title:String
+    description:String
+    status:String
+    createdAt:String    
+}
+type getAudioFilesResponse {
+    success:Boolean
+    message:String
+    data:[getAudioFilesData]
+}
+type getAudioFilesData {
+    name:String
+    url:String
+}
+type getTitleResponse {
+    success:Boolean
+    message:String
+    data:[titleData]
+}
+input AddUserSandBoxRequest {
+    user_id:[String!]
+}
+type getUserToSandBoxResponse {
+    id:String
+    user_id:String
+    createdAt:String
+}
+type getUserToSandBoxData {
+    data:[getUserToSandBoxResponse]
+    page:Int
+    pageSize:Int
+    total:Int
+}
+type getSandBoxStatusResponse {
+    success:Boolean
+    message:String
+    data:getSandBoxStatusData
+}
+type getSandBoxStatusData {
+    view:String
+    pk:String
+    sk:String
+}
+type TokenResponse {
+    token:String
+}
+type getAgoraChatUsersResponse {
+    success:Boolean
+    message:String
+    data:[getAgoraChatUsersData]
+}
+type getAgoraChatUsersData {
+    id:String!    
+    first_name:String
+    last_name:String
+    email:String
+    about:String
+    username:String    
+    country_code:String    
+    profile_url:String
+    display_name:String
+    phone:String    
+    notification:Boolean
+    status:String            
+    fcm_token:String                    
+    is_blocked:Boolean
+}
+type getAgoraGroupAndChatResponse {
+    success:Boolean
+    message:String
+    data:[getAgoraGroupAndChatData]
+}
+
+type getAgoraGroupAndChatData {
+    id: String
+    name: String
+    agora_id: String
+    profile: String
+    type: String
+    is_blocked: Boolean
+    is_favourite: Boolean
+    is_muted: Boolean
+    is_friend: Boolean
+    is_admin: Boolean
+    clearedAt: String
+    group_type: String
+    admin_only: Boolean
+    allow_forum: Boolean
+    allow_member_forum: Boolean
+    first_name: String
+    last_name: String
+    about: String
+    username: String
+    display_name: String
+    total_members: Int
+    created_at: String
+    description: String
+    invite_link: String
+}
+
+type groupCreator {
+    id: String
+    first_name: String
+    last_name: String
+    email: String
+    username: String
+    display_name: String
+    profile_url: String
+    agora_id: String
+}
+
+input SaveCourseModuleReviewType {
+    parent_id:String
+    module_id: String
+    content:String
+}
+input UpdateCourseModuleReviewType {
+    id:String
+    content:String
+}
+input GetCourseModuleReviewRequest{
+    page:Int
+    pageSize:Int
+    search:String
+    parent_id:String
+    module_id:String
+    order:String
+}
+
+input createGroupRequests {
+    name: String
+    description: String
+    avatar: String
+    member: [member]!
+    admin_only: Boolean
+    allow_member_leave: Boolean
+    allow_forum: Boolean
+    allow_member_forum: Boolean
+}
+
+input member {
+    user_id: String
+    chat_id: String
+}
+
+type CreateGroupResponse {
+    success: Boolean
+    message: String
+    data: GroupData
+}
+
+input updateGroupRequest {
+    group_id: String!
+    name: String
+    description: String
+    avatar: String
+    admin_only: Boolean
+    allow_member_leave: Boolean
+    allow_forum: Boolean
+    allow_member_forum: Boolean
+}
+
+input reportGroupRequest {
+    target_id: String!
+    type: String!
+    reason: String!
+}
+
+input deleteGroupRequest {
+    group_id: String!
+}
+
+type GroupData {
+    id: String
+    name: String
+    description: String
+    avatar: String
+    type: String
+    invite_link: String
+    created_by: String
+    admin_only: Boolean
+    allow_forum: Boolean
+    allow_member_forum: Boolean
+    total_members: Int
+    agora_channel_id: String
+}
+
+input addRemoveGroupMemberRequest {
+    group_id: String!
+    members: [member]!
+}
+
+input promoteToAdminRequest {
+    group_id: String!
+    member: member!
+}
+
+type getCourseModuleReviewResponse{
+    success:Boolean
+    message:String
+    page:Int
+    pageSize:Int
+    total:Int
+    data:[CourseModuleReview]
+}
+
+type CourseModuleReview{
+    id:String
+    parent_id:String
+    module_id:String
+    user_id:String
+    content:String
+    createdAt:String
+    updatedAt:String
+    deletedAt:String
+    created_by:String
+    updated_by:String
+    reply_count:Int
+    creator:CourseModuleReviewUser
+}
+
+type  CourseModuleReviewUser {
+    id: String
+    first_name: String
+    last_name:String
+    email: String
+    username: String
+    display_name: String
+    profile_url: String
+    about:String
+}
+type saveCourseModuleReviewResponse{
+    success:Boolean
+    message:String
+    data:CourseModuleReview
+}
+input SendNotificationRequest {
+    userIds: [String]
+    title: String
+    body: String
+    extra: String
+}
+input sendNotificationToUserOrGroupRequest {
+    groups: [GroupsRequest]
+    members: [MemberRequest]
+    body: String
+    extra: String
+}
+
+input GroupsRequest {
+    id: String!
+    group_id: String!
+    group_name: String!
+    conversationType: String!
+}
+
+input MemberRequest {
+    id: String!
+    group_id: String!
+    group_name: String!
+    conversationType: String!
+}
+
+input getCourseCompletionMessageReq {
+    course_id: String
+}
+type getCourseCompletionMessageResponse {
+    message: String
+    success: Boolean
+    data: getCourseCompletionMsg
+}
+type getCourseCompletionMsg {
+    courseAttach: [String]
+    message: String
+}
+type GetInstructorsResponse {
+    success: Boolean
+    message: String
+    data: [getInstructorsResponseData]
+}
+type getInstructorsResponseData {
+    id: String
+    first_name: String
+    last_name: String
+    email: String
+    display_name: String
+    profile_url: String
+}
+input getGroupsListRequest {
+    page: Int
+    pageSize: Int
+    type: String
+    search: String
+}
+
+input deleteConversationMessagesRequest {
+    target_id: String!
+    type: String!
+}
+
+input getGroupReportsRequest {
+    group_id: String!
+    page: Int!,
+    pageSize: Int!
+}
+
+type getGroupsListResponse {
+    success: Boolean
+    message: String
+    data: [AdminGroupData]
+    page: Int
+    pageSize: Int
+    total: Int
+}
+
+type getGroupDetailsResponse {
+    success: Boolean
+    message: String
+    data: AdminGroupData
+}
+
+type getGroupReportsResponse {
+    success: Boolean
+    message: String
+    data: [groupReportsData]
+    page: Int
+    pageSize: Int
+    total: Int
+}
+
+type groupReportsData {
+    id: String
+    actor_id: String
+    target_id: String
+    type: String
+    reason: String
+    createdAt: String
+    updatedAt: String
+    user: UserResponse
+}
+
+type AdminGroupData {
+    id: String
+    name: String
+    description: String
+    avatar: String
+    type:String
+    total_members: Int
+    agora_channel_id: String
+    invite_link: String
+    createdAt:String
+    admin_only: Boolean
+    allow_forum: Boolean
+    allow_member_forum: Boolean
+    members:[AdminGroupMemberData]
+    is_favourite: Boolean
+    is_muted: Boolean
+    clearedAt: String
+    creator: AdminGroupMemberData
+    allow_member_leave: Boolean
+}
+type AdminGroupMemberData {
+    id: String
+    user_id: String
+    first_name: String
+    last_name:String   
+    username: String    
+    agora_user_id: String
+    profile_url: String
+    display_name: String
+    role:String
+    state: String
+    is_blocked: Boolean
+    is_muted: Boolean
+}
+
+type getGroupCountResponse{
+    success:Boolean
+    message:String
+    data:getGroupCountData
+}
+type getGroupCountData{
+    public_count:Int
+    total_count:Int
+    cohort_count:Int
+}
+input nfcTagRequest {
+    token: String!
+    target_type: String!
+    target_id: String!
+}
+input getNfcTagsRequest {
+    page: Int
+    pageSize: Int
+    search: String
+}
+
+type getNfcTagsResponse {
+    success: Boolean
+    message: String
+    data: [getNfcTagsData]
+    page: Int
+    pageSize: Int
+    total: Int
+}
+
+type getNfcTagDetailResponse {
+    success: Boolean
+    message: String
+    data: getNfcTagsData
+}
+
+type getNfcTagsData {
+    id: String
+    token: String
+    target_type: String
+    target_id: String
+    tap_count: Int
+    created_by: String
+    updated_by: String
+    createdAt: String
+    updatedAt: String
+    deletedAt: String
+    reel: ReelDataType
+    profile: user
+    course: NfcCourseData
+    badge: NfcBadgeData
+    xp: NfcXpData
+    subtitle: NfcSubtitleData
+    challenge: GetChallengeByIdResData
+    history: [getNfcTagHistoryData]
+}
+
+type getNfcTagHistoryData {
+    date: String
+    count: Int
+}
+
+type NfcCourseData{
+    id: String
+    title: String
+    thumbnail: String
+}
+
+type NfcBadgeData{
+    id: String
+    title: String
+    image: String
+}
+
+type NfcXpData{
+    id: String
+    name: String
+}
+
+type NfcSubtitleData{
+    id: String
+    title: String
+}
+
+input validateNfcTagRequest {
+    token: String!
+    device_id: String!
+    device_type: String
+    device_version: String
+}
+type getCohortGroupLeaveRequestResponse{
+    success:Boolean
+    message:String
+    data:[getCohortGroupLeaveRequestData]
+    count:Int
+}
+
+type getCohortGroupLeaveRequestData{
+    id: String
+    user_id: String
+    group_id: String
+    status: String
+    createdAt: String
+    updatedAt: String
+    deletedAt: String
+    user: LeaveUser
+}   
+type LeaveUser{
+    id: String
+    first_name: String
+    last_name: String
+    email: String
+    username: String
+    profile_url: String
+    agora_user_id: String
+}
+
+type validateNfcTagResponse {
+    success: Boolean
+    message: String
+    data: validateNfcTagData
+}
+type validateNfcTagData {
+    token: String
+    type: String    
+    deep_link: String
+    reel_id: String
+    course_id: String
+    id: String
+    user_id: String
+    hashtag: String
+    category: String
+    referreal_code: String
+    thumbnailUrl: String
+    title: String
+    subtitle: String
+    earned_xp: Int
+    ex_name: String
+    ex_id: String
+    userData: UserResponse
+}
+input leaveGroupRequest {
+    group_id: String
+    user_id: String
+    status: String
+}
+type getBranchIoMetaDataResponse {
+    success: Boolean
+    message: String
+    data: String
+}
+
+input createJournalRequest {
+    id: String
+    title: String
+    description: String
+    imageUrl: String
+    voiceNoteUrl: String
+    hashTag: String
+}
+
+input getJournalsRequest {
+    page: Int
+    pageSize: Int
+}
+
+type getJournalsResponse {
+    success: Boolean
+    message: String
+    data: [JournalData]
+    page: Int
+    pageSize: Int
+    total: Int
+}
+
+type JournalData {
+    id: String
+    title: String
+    description: String
+    imageUrl: String
+    voiceNoteUrl: String
+    hashTag: String
+    created_by: String
+    createdAt: String
+    updatedAt: String
+    user: UserResponse
+}
+
+input uploadUserProfileImageReq{
+    username: String!
+    file_type: String!
+    hash: String!
+}
+input uploadGroupImageReq{
+    group_id: String!
+    file_type: String!
+    hash: String!
+}
+input upaloadBageImageRequest{
+    file_extension: String!
+    hash: String!
+}
+input uploadJournalMediaReq{
+    file_type: String!
+    hash: String!
+}
+
+type Mutation {
+    createTenant(tenantReq:tenantRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    
+    deleteTenant(tenantId:String):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    updateTenant(tenantReq:tenantRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    recoverTenant(tenantId:String):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    createRole(roleReq:roleRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    updateRole(roleReq:roleRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    deleteRole(roleId:String):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    recoverRole(roleId:String):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    createUser(userReq:userRequest):userData
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+    updateTenantUser(tenantUserReq:tenantUserRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    createTenantUser(tenantUserReq:tenantUserRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    deleteTenantUser(id:String):ResponseSuccess   
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    recoverTenantUser(id:String):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    uploadUserProfileImage(uploadUserProfileImageReq:uploadUserProfileImageReq): ProfileSignURL
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+    videoLike(likeReq:likeRequest): videoLikeSubscription
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+        
+    checkValidDisplayname(display_name:String!): ResponseSuccessLambda  @aws_lambda 
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+    addPost(postReq: PostRequest!): Post!      
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    createReel(createReelReq:CreateReelReq):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    updateReelData(updateReelReq:UpdateReelReq):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    deleteReelData(id:String!):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    updateReelStatus(id:String,status:String):ResponseSuccess     
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    updateReelVisibility(id:String,visibility:String):ResponseSuccess     
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    updateReelChallenge(updateReelChallengeReq:UpdateReelChallengeReq):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    createPray(prayReq:PrayRequest):ResponseSuccess  
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+            
+    sendFriendRequest(friendRequest:sendFriendRequestData!):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    unFriend(user_id:String,unfriend_user_id:String):ResponseSuccess          
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+    createComment(commentReq:CommentReq):CreateCommentResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    updateComment(updateCommentReq:UpdateCommentReq):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    deleteComment(deleteCommentReq:DeleteCommentReq):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    updateFCMToken(fcm_token:String!):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    blockFriend(blockUser:blockUserRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    unblockFriend(blockUser:blockUserRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    likeReel(likeReelReq:LikeReelReq):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    createChatUser(chatUserReq:chatUserReq):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    createCourse(createCourseReq:createCourseRequest):ResponseSuccess  
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    saveGameShareCount(saveGameShareCountReq: saveGameShareCountRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    uploadChatImages(uploadChatImageReq:uploadChatImageReqest!):uploadChatImageResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    uploadCourseImages(uploadCourseImageReq:uploadCourseImageReqest!):uploadCourseImageResponse      
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    uploadCourseIntroVideo(uploadCourseVideoReq:UploadCourseVideoReq):uploadCourseVideoResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    deleteCourse(id:String!):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    commentLike(commentLikeReq:CommentLikeReq):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    
+    subscribeCourse(id:String!):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    unsubscribeCourse(id:String!):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    createCourseModule(courseModule:CreateCourseModuleRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    updateCourseModule(courseModule:UpdateCourseModuleRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    deleteCourseModule(id:String!):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    sendNotificationForCourseMeeting(id:String!,section_id:String!):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    createModuleSection(moduleSection:CreateModuleSectionRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    updateModuleSection(moduleSection:UpdateModuleSectionRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    deleteModuleSection(id:String!):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    createForum(createForumReq: CreateForumRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    updateForum(updateForumReq: UpdateForumRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    deleteForum(forumId: String!): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    createForumReply(createForumReplyReq: CreateForumReplyRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    createForumLike(createForumLikeReq: CreateForumLikeRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    createForumReplyLike(createForumReplyLikeReq: CreateForumReplyLikeRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    createForumFavourite(createForumFavouriteReq: CreateForumFavouriteRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    saveQuestionnaireAnswer(saveQuestionnaireAnswerReq: SaveQuestionnaireAnswerReq): SaveQuestionnaireAnswerResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    createChallenge(createChallengeReq: CreateChallengeRequest): CreateChallengeResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    updateChallenge(createChallengeReq: UpdateChallengeRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    changeChallengeReelStatus(changeChallengeReelStatusReq: changeChallengeReelStatusRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    uploadChallengeIntroVideo(uploadChallengeIntroVideoReq: UploadChallengeIntroVideoReq): UploadChallengeIntroVideoResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    deleteChallenge(id: String!): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    saveReelShareCount(saveReelShareCountReq: saveReelShareCountRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    saveReel(saveReelRequest: saveReelRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    updateSectionProgress(sectionProgressReq: sectionProgressRequest):SectionProgressResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    approveCourseTask(approveCourseTaskReq: ApproveCourseTaskReq): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    updateRequiredCoursesAdmin(updateRequiredCoursesAdminReq: [UpdateRequiredCoursesAdminRequest]):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    submitCourseTaskFromUser(submitCourseTaskFromUserReq:submitCourseTaskRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    submitReferralEvidences(submitReferralEvidenceReq:submitReferralEvidenceRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    reelsWatch(reelsWatchRequest: reelsWatchRequest): ResponseSuccess   
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    addUserMatrix(submitSessionRequest: submitSessionRequest): ResponseSuccess    
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    createReelReport(createReelReportReq: createReelReportRequest): ResponseSuccess    
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+    addSystemSettingsLevel(addSystemSettingsLevelRequest: addSystemSettingsLevelRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    updateSystemSettingsLevels(updateSystemSettingsLevelRequest: updateSystemSettingsLevelRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    deleteSystemSettingsLevels(id: String!, type: String!): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    AddNotificationRules(notificationRuleReq: notificationRuleRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    uploadSystemSettingsImages(upaloadBageImageRequest:upaloadBageImageRequest): uploadSystemSettingsImagesResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    createCategory(createCategoryReq: createCategoryRequest): CategoryResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    updateCategory(updateCategoryReq: updateCategoryRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    addUserSandBox(addUserSandBoxReq:AddUserSandBoxRequest):ResponseSuccess    
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    storeCourseModuleReview(courseModuleReview: SaveCourseModuleReviewType): saveCourseModuleReviewResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    updateCourseModuleReview(courseModuleReview: UpdateCourseModuleReviewType): saveCourseModuleReviewResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    deleteCourseModuleReview(id: String!): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    deleteCourseModuleReviewByAdmin(id: String!): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    sendNotifications(sendNotificationRequest: SendNotificationRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    sendNotificationToUserOrGroup(sendNotificationToUserOrGroupRequest: sendNotificationToUserOrGroupRequest):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+
+    toggleFavouriteChat(target_user_id: String!): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    toggleMuteChat(target_user_id: String!): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    
+    createGroup(createGroupRequests: createGroupRequests): CreateGroupResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    uploadGroupProfileImage(uploadGroupImageReq:uploadGroupImageReq): ProfileSignURL
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    addGroupMembers(addRemoveGroupMemberRequest: addRemoveGroupMemberRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    removeGroupMembers(addRemoveGroupMemberRequest: addRemoveGroupMemberRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    leaveGroup(group_id: String!): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    joinGroup(group_id: String!): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    updateGroup(updateGroupRequest: updateGroupRequest): CreateGroupResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    deleteGroup(group_id: String!): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    reportGroupOrUser(reportGroupRequest: reportGroupRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+    promoteToAdmin(promoteToAdminRequest: promoteToAdminRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    demoteFromAdmin(promoteToAdminRequest: promoteToAdminRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    toggleMuteGroup(group_id: String!): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    toggleFavouriteGroup(group_id: String!): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    createCohortGroup(createGroupRequests: createGroupRequests): CreateGroupResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    deleteConversationsMessages(deleteConversationMessagesRequest: deleteConversationMessagesRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    
+    createNfcTag(nfcTagRequest: nfcTagRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    updateNfcTag(nfcTagRequest: nfcTagRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    deleteNfcTag(ids: [String!]): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    validateNfcTag(validateNfcTagRequest: validateNfcTagRequest): validateNfcTagResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    leaveRequestApprovedReject(leaveGroupRequest: leaveGroupRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    createJournal(createJournalRequest: createJournalRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    uploadJournalMedia(uploadJournalMediaReq: uploadJournalMediaReq):ProfileSignURL
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    deleteJournal(journal_id: String!): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    updateJournal(createJournalRequest: createJournalRequest): ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+}
+
+type Query {
+    getTenants(page: Int, pageSize: Int, is_deleted:Boolean, search:String):tenantData
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    getRoles(is_deleted:Boolean, search:String):roleData
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getRoleModulesList:[modulesResponse]
+
+    getTenantUser(page: Int!, pageSize: Int!, is_deleted:Boolean, search:String):TenantUsers 
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    getUserList(page: Int, pageSize: Int, is_deleted:Boolean, search:String,sort_by:String,sort_order:String):TenantUsers
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    getUserDetails(username:String!):getUserDetailsResponse  
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+    getUserLogs(username:String!):getUserLogsResponse  
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+ 
+    getVideoLike(id:String!):[getVideoLikeResponse]  
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+    getPosts: [Post!]! 
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    getProfileImageUploadStatus(id:String!):ResponseProfileImageUploadStatus
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+    generateUploadVideoSignedUrl(uploadVideoSignedUrlReq:UploadVideoSignedUrlArgType):UploadVideoSignedUrlResponse  
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+    getReelsDataAdmin(getReelDataAdminRequest:GetReelsDataAdminRequest):GetReelsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getReelsByTags(getReelsByTagReq:getReelsByTagReq):GetReelsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getReelsWithoutChallenge(getReelDataAdminRequest:GetReelsDataAdminRequest):getReelsWithoutChallengeResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getReels(getReelRequest:GetReelsRequest):GetReelsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getSavedReels(getSavedReelsRequest: getSavedReelsRequest): GetSavedReelsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getUserReels(getReelRequest:GetUserReelsRequest):GetUserReelsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getPreviouslyWatchedReels(getPreviouslyWatchedReelsRequest: getPreviouslyWatchedReelsRequest): GetReelsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getReelReport(getReelReportRequest: getReelReportRequest): getReelReportResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    getReelDetailById(id:String!):GetReelDetailById
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getPray(page: Int, pageSize: Int, is_deleted:Boolean, search:String, sortBy:String,sortOrder:String):getPrayResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    
+    getFriendList(getFriendReq:FriendListRequest):getFriendRequestResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getPendingFriendRequest(getFriendReq:FriendListRequest):getFriendRequestResponse    
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getSendFriendRequest(getFriendReq:FriendListRequest):getFriendRequestResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    updateFriendRequest(id:String!,status:String!):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+    searchFriends(page: Int, pageSize: Int, search:String):searchFriendResponse    
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    
+    getComments(getCommentsRequest:GetCommentsRequest):CommentResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getCommentReplies(getRepliesReq:GetRepliesRequest):CommentResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+    getCommentsData(getCommentsDataReq:GetCommentsDataReq):CommentsDataResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getCommentRepliesData(getCommentRepliesDataReq:GetCommentRepliesDataReq):CommentsDataResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+    getUserProfile(user_id:String!):getUserProfileData 
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getBlockedUsers(getBlockUserReq:getBlockUserRequest):getBlockUserResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    
+    getReelLikes(getReelLikesReq:GetReelLikesReq):GetReelLikesResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getChatUsers(getChatUserReq:getChatUserReq):getChatUsersResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getPrayerUsersByDateRange(page: Int, pageSize: Int,startDate:String,endDate:String, search:String):getPrayResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getCourses(getCoursesReq:GetCourseRequest):GetCoursesResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getAllCourses(getCourseAdminReq:GetCourseAdminRequest):GetCoursesAdminResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getCourseSubscribers(getCourseSubscribersReq:GetCourseSubscribers):getCourseSubscribersResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getCourseById(id:String!):getCourseByIdResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getCategoryList:categoryDataResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getReelTotalLikesAndComments(id:String!):ReelTotalLikesAndCommentsRes
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getCourseModules(getCourseModules:GetCourseModuleRequest):GetCourseModuleResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getCourseModuleById(id:String!):GetCourseModuleByIdResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getInCompleteCourseUsers(id:String!,section_id:String!):getInCompleteCourseUsersResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getUserWithSectionTask(sectionTasksDataRequest:SectionTasksDataRequest!):getUserWithSectionTaskResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getSectionWithModuleAndCourseData(section_id:String!,courseId:String!):getSectionWithModuleAndCourseResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getAllCourseSubmittedTasksData(allCourseSubmittedTasksRequest:AllCourseSubmittedTasksRequest!):getAllCourseSubmittedTasksResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getTaskSections(taskSectionsRequest:TaskSectionsRequest):GetTaskSectionsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    generateUploadDocumentSignedUrl(uploadDocSignArgs:UploadDocSignArgType):UploadDocSignResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getModuleSections(getModuleSections:GetModuleSectionRequest):GetModuleSectionResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getModuleSectionById(id:String!):GetModuleSectionByIdResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getCourseModulesWithSections(courseId:String!):GetCourseModulesWithSectionsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+    getForums(getForumsReq:GetForumsRequest):GetForumsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getForumDetailById(getForumDetailByIdReq:GetForumDetailByIdRequest):GetForumDetailByIdResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getQuestionnaire(getQuestionnaireReq:GetQuestionnaireRequest):GetQuestionnaireResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getSuggestionUsers: getSuggestionUsersResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getAllChallenges(getAllChallengesReq:GetChallengeAdminRequest):GetChallengeAdminResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getReelsByChallengeId(getReelsByChallengeIdReq:GetChallengeReelsRequest):GetChallengeReelsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    uploadChallengeReelSignURL(uploadChallengeReelSignURLReq:UploadChallengeReelSignedUrlArgType):uploadChallengeReelSignedUrlResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getRequiredCoursesAdmin:getRequiredCoursesAdminResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    checkStarterProgram:checkStarterProgramResponse
+    generateCourseTaskDocumentSignedUrl(courseTaskSignedURL:UploadDocSignArgType):UploadDocSignResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getStarterCourses(getCoursesReq:GetCourseRequest):GetCoursesResponse    
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    generateRefferalCode: generateRefferalCodeResponse    
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getSectionTasks(getSectionTasksReq:getSectionTasksRequest):getSectionTasksResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getReferralEvidences(getReferralEvidenceReq:getSectionTasksRequest):getSectionTasksResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    generateReferralEvidenceDocumentSigned(courseTaskSignedURL:UploadDocSignArgType):UploadDocSignResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    uploadForumImageSignURL(uploadForumImageSignURLReq: uploadForumImageSignURLRequest): UploadDocSignResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    uploadForumReplyImageSignURL(uploadForumReplyImageSignURLReq: uploadForumImageSignURLRequest): UploadDocSignResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getUserNotifications(notificationReq:NotificationRequest):getUserNotificationsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    readNotification(pk:String!,sk:Float!):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getUserMatrixByUserId(userId:String,start:String!,end:String!):getUserMatrixByUserIdResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getChallengListStats:ChallengeStats
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getChallengeReelStats(id:String!):ChallengeReelStats
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getChallengeById(id:String!):GetChallengeByIdResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getUserReelView(id:String!):getUserReelViewResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getAllSession(start:String!,end:String!,timeHistogramConfigBinTimeUnit:String!):getAllSessionResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getuserReferrals(page:Int,pageSize:Int):getuserReferralsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getUserXpPointsHistory(page:Int,pageSize:Int):getUserXpPointsHistoryResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getUserXpPointsHistoryAdmin(id:String!,page:Int,pageSize:Int):getUserXpPointsHistoryResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getSearchHashtags(searchText:String!):[getHashtagsResponse]
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getUserCoursesAdmin(getCoursesUserReq:GetCourseUserRequest):getUserCoursesAdminResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getChallengeByUserId(user_id:String!,is_challenge:Boolean!,page:Int!,limit:Int!):getChallengeByUserIdResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getUserActivity:[getUserActivityResponse]
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getUsersCounts(interval:String!):UsersCountsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getDailyActiveUsers(interval:String!):DailyActiveUsersResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getReelsViews(interval:String!):ReelsViewsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getReelsLike(interval:String!):ReelsLikeResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getNewReels(interval:String!):NewReelsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getUserLikeHistory(id:String!):getUserLikeHistoryResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getTopCourseSubscribers(interval:String!):[getTopCourseSubscribersResponse]
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getTopHashtag(interval:String!):[getTopHashtagResponse]
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    userCommentHistory(id:String!, exclusive_start_key:lastEvaluatedKeyLike):getUserCommentHistoryResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getUserEvent(userId:String!):[getUserEventResponse]
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getUserViewReelsList(id:String!,page:Int!,pageSize:Int!):getUserViewReelsListResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getSystemSettingsLevels(page:Int,pageSize:Int,search:String,type:String):getSystemSettingsLevelsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getNotificationRules(page:Int,pageSize:Int):getNotificationRulesData
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    deleteNotificationRule(pk:String!,sk:String!):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getCurrentUserLevelDetails(user_id:String!):getCurrentUserLevelDetailsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getCurrentUserBadges(user_id:String!):CurrentUserBadgesResponse   
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getUserAchievementsFromAdmin(user_id:String!, type: String!): getUserAchievementsFromAdminResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getCurrentUserXps:CurrentUserXpsResponse   
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getCurrentUserSubTitles:CurrentUserBadgesResponse 
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    deleteCategory(id:String!):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getCategoryAdminList(page:Int,pageSize:Int,search:String):categoryAdminListResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getAudioFiles:getAudioFilesResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getAllTitles: getTitleResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getAllUserList:[TenantUserResponse]       
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    deleteUserToSandBox(user_id:String):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getUserToSandBox(page:Int,pageSize:Int):getUserToSandBoxData
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    updateSandBoxStatus(view:String!):ResponseSuccess
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getSandBoxStatus:getSandBoxStatusResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getUserChatToken:TokenResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getAgoraChatUsers(user_ids:[String]):getAgoraChatUsersResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getAgoraGroupAndChat(getAgoraGroupAndChatRequest: getAgoraGroupAndChatRequest): getAgoraGroupAndChatResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+
+    getCourseModuleReview(getCourseModuleReview: GetCourseModuleReviewRequest):getCourseModuleReviewResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    uploadQuestionDocumentSignURL(uploadQuestionDocumentSignURLArgs:UploadQuestionArgType):UploadDocSignResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getCourseCompletionMessage(getCourseCompletionMessageReq: getCourseCompletionMessageReq): getCourseCompletionMessageResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getGroupsList(getGroupsListRequest:getGroupsListRequest):getGroupsListResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getGroupReports(getGroupReportsRequest: getGroupReportsRequest): getGroupReportsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getGroupDetails(group_id:String!):getGroupDetailsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+    getInstructorData:GetInstructorsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getGroupCount:getGroupCountResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    getNfcTags(getNfcTagsRequest: getNfcTagsRequest): getNfcTagsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getNfcTagDetail(id: String): getNfcTagDetailResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getCohortGroupLeaveRequest(group_id:String!):getCohortGroupLeaveRequestResponse    
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getBranchIoMetaData(url:String!):getBranchIoMetaDataResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+    getGroupDetailsForAdmin(group_id:String!):getGroupDetailsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin"])
+
+    getJournals(getJournalsRequest: getJournalsRequest): getJournalsResponse
+    @aws_cognito_user_pools(cognito_groups: ["admin","user"])
+}

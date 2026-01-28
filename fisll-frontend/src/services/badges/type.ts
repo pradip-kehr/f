@@ -1,0 +1,1 @@
+// The 'Badge' type is now globally available from 'src/types/global.d.ts'

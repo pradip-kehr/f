@@ -1,0 +1,55 @@
+AWS_REGION=
+AWS_ACCOUNT=
+
+# # DEV_NEW
+AWS_USER_POOL =
+AWS_ENVIRONMENT =
+GRAPHQL_API =
+ADMIN_GRAPHQL_API =
+DB_CLUSTER_ENDPOINT =
+DB_CLUSTER_ID =
+REDIS_HOST = 
+REDIS_PORT =
+REDIS_SECURITY_GROUP_ID =
+REDIS_VPC_ID =
+PROFILE_DOMAIN = 
+STREAMING_URL = 
+
+# BRANCH_KEY =
+# BRANCH_SECRET =
+#####################################################################
+
+
+###################### Common ###############################################
+AGORA_APP_ID=
+AGORA_APP_CERT=
+AGORA_ORG=
+AGORA_APP=
+# google Credential 
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECREAT=
+
+# APPLE Credential
+APPLE_CLIENT_ID=
+APPLE_TEAM_ID=
+APPLE_KEY_ID=
+APPLE_PRIVATE_KEY=
+
+
+# Firebase Device Token
+# This is a sample token, replace it with your actual Firebase device token.
+FIREBASE_DEVICE_TOKEN=
+
+FIREBASE_PRIVATE_KEY_ID=
+FIREBASE_PRIVATE_KEY=
+FIREBASE_CLIENT_EMAIL=
+FIREBASE_CLIENT_ID=
+
+
+
+DEEP_LINK_PREVIEW_URL=
+
+AMPLITUDE_API_KEY=
+AMPLITUDE_API_SECRET=
+
+ 
